@@ -1,6 +1,6 @@
 # Architecture
 
-How Meridian is put together: the web app in this repository, and the estimation engine (LAEE) it calls.
+How Marginal is put together: the web app in this repository, and the estimation engine (LAEE) it calls.
 The engine's source is private. This page describes what it does and the contract the app relies on, not how
 it is implemented.
 
@@ -8,7 +8,7 @@ it is implemented.
 
 ```mermaid
 flowchart LR
-  accTitle: Meridian system overview
+  accTitle: Marginal system overview
   accDescr: The browser talks to Next.js server routes, which store data in Supabase and call the private engine through Python functions in the same Vercel project.
 
   subgraph Browser
@@ -61,7 +61,7 @@ flowchart LR
 - Secrets live in deployment environment settings, never in source. The engine key and Square tokens are server-only;
   Square tokens are encrypted at rest (AES-256-GCM).
 - A Square price change is read from the server's stored result, never from the browser. It needs the owner's
-  confirmation, is refused if Square's live price differs from what Meridian last saw, and is recorded in an audit table.
+  confirmation, is refused if Square's live price differs from what Marginal last saw, and is recorded in an audit table.
 
 ## 3. The engine (LAEE), at contract level
 

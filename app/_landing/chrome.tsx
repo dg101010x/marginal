@@ -35,7 +35,7 @@ export function Nav() {
             className="flex h-20 items-center justify-between rounded-full border border-white/10 bg-stone-900/95 px-4 shadow-2xl backdrop-blur-xl transition-all duration-500 group-hover/header:-translate-y-1"
           >
             <div className="flex items-center gap-4">
-              <Link href="/" aria-label="Meridian home" className={`rounded-full ${focusRing}`}>
+              <Link href="/" aria-label="Marginal home" className={`rounded-full ${focusRing}`}>
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white font-serif text-2xl text-stone-900 shadow-lg transition-transform duration-1000 hover:rotate-[360deg]">
                   M
                 </span>
@@ -135,7 +135,7 @@ export function Nav() {
         aria-label="Main"
         className="fixed left-6 right-6 top-6 z-[100] flex h-16 items-center justify-between rounded-full border border-white/10 bg-stone-950/90 px-4 shadow-2xl backdrop-blur-xl lg:hidden"
       >
-        <Link href="/" aria-label="Meridian home" className={`flex h-11 w-11 items-center justify-center rounded-lg ${focusRing}`}>
+        <Link href="/" aria-label="Marginal home" className={`flex h-11 w-11 items-center justify-center rounded-lg ${focusRing}`}>
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white font-serif text-lg text-stone-900">M</span>
         </Link>
         <div className="flex items-center gap-1 text-stone-300">

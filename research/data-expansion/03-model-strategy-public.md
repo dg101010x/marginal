@@ -4,7 +4,7 @@ Public summary. Research notes only; nothing here is wired into the app.
 
 ## The starting point
 
-Most Meridian shops have under eight weeks of sales and only a few price changes. With so little data, a shop's
+Most Marginal shops have under eight weeks of sales and only a few price changes. With so little data, a shop's
 own numbers can't pin down price sensitivity on their own. So the result leans on a sensible starting point,
 then moves away from it as the shop's own evidence builds up. Two things follow from that. First, the most
 useful extra data is data that makes the shop's own measurement less biased. Second, the next most useful is

@@ -1,4 +1,4 @@
-# 02 — New data sources for Meridian
+# 02 — New data sources for Marginal
 
 Agent 2 of 4 (new data sources). This is research only: no files were downloaded and no code was changed.
 Date: 2026-11-18.
@@ -52,13 +52,13 @@ synthetic: they are good for testing the schema and the ingestion path, and bad 
 two real single-shop sets, French Bakery (#3) and coffee vending (#4), are the closest real data to our users,
 but neither is in the US. Paid alternatives exist but were not evaluated: Toast and Square aggregate
 benchmarks, and restaurant panels from Womply, Earnest or Bloomberg Second Measure. Real US cafe data will
-most likely come from Meridian's own Square-connected users (with consent) or from a design-partner shop.
+most likely come from Marginal's own Square-connected users (with consent) or from a design-partner shop.
 
 ---
 
 ## B. Secondary signals: priors, features, context
 
-| # | Source | URL | Licence | Access | What it gives Meridian | Fit | Effort |
+| # | Source | URL | Licence | Access | What it gives Marginal | Fit | Effort |
 |---|---|---|---|---|---|---|---|
 | S1 | **Andreyeva, Long & Brownell 2010**, US food price elasticities | https://pmc.ncbi.nlm.nih.gov/articles/PMC2804646 | Open-access article (cite it) | Read Table 1 | **Category priors, verified ✓** (absolute mean, 95% CI): food away from home 0.81 (0.56–1.07); soft drinks 0.79 (0.33–1.24); juice 0.76; beef 0.75; pork 0.72; fruit 0.70; poultry 0.68; dairy 0.65; cereals 0.60; milk 0.59; vegetables 0.58; fish 0.50; fats/oils 0.48; cheese 0.44; sweets/sugars 0.34; eggs 0.27. Built from 160 studies. | 5 | L (16 rows, hand-encode) |
 | S2 | **USDA ERS Commodity & Food Elasticities** | https://www.ers.usda.gov/data-products/commodity-and-food-elasticities/download-the-data | US government, public domain | Excel download. **Discontinued, no longer updated** ✓ | Hundreds of literature own-price, cross-price and income elasticities, mainly US and China ✓ | 4 | L–M |
@@ -90,7 +90,7 @@ most likely come from Meridian's own Square-connected users (with consent) or fr
    bulk-download it.
 3. **Andreyeva 2010 + USDA ERS elasticity DB (S1, S2) as Bayesian priors.** These are tiny, public, and give
    per-category priors right away (for example cafe/food-away-from-home about −0.8 and soft drinks about −0.8).
-   They help most in Meridian's cold-start case, where a shop has few price changes. Add Bijmolt (−2.6) as the
+   They help most in Marginal's cold-start case, where a shop has few price changes. Add Bijmolt (−2.6) as the
    prior for SKU-level within-category elasticity.
 4. **French Bakery (#3) + coffee vending (#4).** These are real single-shop POS data with the same shape as a
    Square export (ticket lines, item names, unit price). They are ideal **benchmark and holdout** sets for the

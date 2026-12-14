@@ -96,7 +96,7 @@ export class PriceWriteRefused extends Error {
 export type SetPriceInput = {
   itemId: string
   variationId: string
-  /** The price Meridian believes is live now. If Square shows something else, nothing is written. */
+  /** The price Marginal believes is live now. If Square shows something else, nothing is written. */
   expectedCents: number
   newCents: number
   currency: string

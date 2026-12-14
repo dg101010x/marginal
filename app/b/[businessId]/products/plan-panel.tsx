@@ -109,10 +109,10 @@ function Figure({ label, value, note, emphasis = false }: { label: string; value
 
 // The Why chat: opens on the first answer, offers the four questions, takes typed questions. Nothing is stored.
 
-type Message = { from: 'you' | 'meridian'; text: string }
+type Message = { from: 'you' | 'marginal'; text: string }
 
 function WhyChat({ plan, ask }: { plan: Plan; ask: (product: string, question: string) => Promise<string> }) {
-  const [messages, setMessages] = useState<Message[]>([{ from: 'meridian', text: answer('why_price', plan) }])
+  const [messages, setMessages] = useState<Message[]>([{ from: 'marginal', text: answer('why_price', plan) }])
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const region = useRef<HTMLDivElement>(null)
@@ -126,7 +126,7 @@ function WhyChat({ plan, ask }: { plan: Plan; ask: (product: string, question: s
 
   const say = (question: WhyQuestion, label: string) => {
     push({ from: 'you', text: label })
-    push({ from: 'meridian', text: answer(question, plan) })
+    push({ from: 'marginal', text: answer(question, plan) })
   }
 
   const submit = async (e: FormEvent) => {
@@ -136,12 +136,12 @@ function WhyChat({ plan, ask }: { plan: Plan; ask: (product: string, question: s
     setText('')
     push({ from: 'you', text: q })
     const known = classify(q)
-    if (known) return push({ from: 'meridian', text: answer(known, plan) })
+    if (known) return push({ from: 'marginal', text: answer(known, plan) })
     setBusy(true)
     try {
-      push({ from: 'meridian', text: await ask(plan.product, q) })
+      push({ from: 'marginal', text: await ask(plan.product, q) })
     } catch {
-      push({ from: 'meridian', text: 'That did not go through. Try one of the questions above.' })
+      push({ from: 'marginal', text: 'That did not go through. Try one of the questions above.' })
     } finally {
       setBusy(false)
     }
@@ -157,7 +157,7 @@ function WhyChat({ plan, ask }: { plan: Plan; ask: (product: string, question: s
               m.from === 'you' ? 'ml-auto bg-stone-900 text-white' : 'bg-white text-stone-800'
             }`}
           >
-            <span className="sr-only">{m.from === 'you' ? 'You: ' : 'Meridian: '}</span>
+            <span className="sr-only">{m.from === 'you' ? 'You: ' : 'Marginal: '}</span>
             {m.text}
           </li>
         ))}

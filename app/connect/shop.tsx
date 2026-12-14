@@ -141,7 +141,7 @@ export default function Shop() {
       router.replace('/login')
       return { ok: false, message: 'Sign in again to continue.' }
     }
-    // Pressing "Yes, change it" on the card is the owner's confirmation that Meridian may write to Square.
+    // Pressing "Yes, change it" on the card is the owner's confirmation that Marginal may write to Square.
     const res = await fetch('/api/square/price-changes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },

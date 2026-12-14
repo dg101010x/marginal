@@ -1,6 +1,6 @@
 # Security policy
 
-Meridian handles shop sales data and, for shops that connect Square, OAuth tokens that can change prices. Reports
+Marginal handles shop sales data and, for shops that connect Square, OAuth tokens that can change prices. Reports
 of security problems are very welcome.
 
 ## Reporting a vulnerability
@@ -15,7 +15,7 @@ within 7 days. Please give a reasonable time to fix the issue before sharing det
 
 In scope:
 
-- The web app in this repository and the live site at https://meridian-pep.vercel.app.
+- The web app in this repository and the live site at https://marginal-pricing.vercel.app.
 - Authentication, business and connection ownership checks, and row-level security in `supabase/migrations/`.
 - The Square integration (`lib/square/`, `app/api/square/`): token storage and refresh, the OAuth state check,
   and the price write-back with its owner-approval and audit steps.

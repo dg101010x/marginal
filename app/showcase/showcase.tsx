@@ -32,10 +32,10 @@ import {
 // Strings the content file does not carry, kept local to the page.
 const LOCAL = {
   heroSubtitle:
-    'Airlines and hotels tune prices constantly with teams of analysts. A corner shop sets a price once and hopes. Meridian reads the sales a shop already has and works out how its customers react to price, how sure it is, and when the data is too thin to say. Try it below on a sample shop.',
+    'Airlines and hotels tune prices constantly with teams of analysts. A corner shop sets a price once and hopes. Marginal reads the sales a shop already has and works out how its customers react to price, how sure it is, and when the data is too thin to say. Try it below on a sample shop.',
   heroCta: 'Try a price',
   navCta: 'Join the pilot',
-  back: 'Back to Meridian',
+  back: 'Back to Marginal',
   glanceTitle: 'The sample at a glance',
   glanceNote: 'Counted live from the sample rows each time this page loads.',
   pipelineTitle: 'How the model thinks',
@@ -47,7 +47,7 @@ const LOCAL = {
   glossaryTitle: 'Words, in plain English',
   glossarySearch: 'Search the glossary',
   ctaTitle: 'Want this on your own sales?',
-  ctaBody: 'Meridian is running a small pilot with shops. Sign in with your email and you join the waitlist if you are not on the list yet.',
+  ctaBody: 'Marginal is running a small pilot with shops. Sign in with your email and you join the waitlist if you are not on the list yet.',
 }
 
 const STATUS_STYLE: Record<Status, { chip: string; card: string; icon: IconName }> = {
@@ -794,11 +794,11 @@ function Glossary() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The full product: Meridian inside the shop's own point-of-sale system
+// The full product: Marginal inside the shop's own point-of-sale system
 
 const SQUARE = {
   eyebrow: 'The full product',
-  title: "In a real shop, Meridian lives inside the register",
+  title: "In a real shop, Marginal lives inside the register",
   intro:
     'This page runs on a made-up shop. The full product plugs into the point-of-sale system the shop already uses, starting with Square, so the owner never touches a spreadsheet.',
   steps: [
@@ -811,7 +811,7 @@ const SQUARE = {
     ['Real customers, not a sample', 'Ideas come from the shop’s own sales in its own neighbourhood, not a made-up dataset.'],
     ['Always up to date', 'New sales keep arriving, so the model sharpens as the shop keeps trading.'],
     ['From idea to price tag in one step', 'The approved price lands on the register directly, with no retyping.'],
-    ['The owner stays in charge', 'Meridian suggests, the owner decides, and any price can be changed back in Square.'],
+    ['The owner stays in charge', 'Marginal suggests, the owner decides, and any price can be changed back in Square.'],
   ],
   footnote: 'Square first. Other point-of-sale systems are planned.',
 }

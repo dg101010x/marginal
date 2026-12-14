@@ -28,7 +28,7 @@ function fail(what: string, error: { message?: string } | null): never {
 }
 
 /**
- * A merchant who removes Meridian in Square's dashboard revokes our tokens without telling us. Mark every connection
+ * A merchant who removes Marginal in Square's dashboard revokes our tokens without telling us. Mark every connection
  * for that merchant revoked and erase the stored tokens, so nothing keeps trying them. Sales and results stay until the
  * owner disconnects or reconnects. Safe to receive twice: Square retries deliveries.
  */

@@ -1,23 +1,20 @@
-# Meridian: price-elasticity insights for small shops
+# Marginal: price-elasticity insights for small shops
 
 **Measures how a shop's customers react to its prices, says how sure it is, and refuses to guess when the data is thin.**
 
 [![CI](https://github.com/dg101010x/price-elasticity-predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/dg101010x/price-elasticity-predictor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/demo-try%20the%20showcase-ea580c)](https://meridian-pep.vercel.app/showcase)
+[![Live demo](https://img.shields.io/badge/demo-try%20the%20showcase-ea580c)](https://marginal-pricing.vercel.app/showcase)
 
-[**Try the interactive showcase**](https://meridian-pep.vercel.app/showcase) ·
+[**Try the interactive showcase**](https://marginal-pricing.vercel.app/showcase) ·
 [How it works](#how-it-works) · [Architecture](ARCHITECTURE.md) · [Run locally](#run-locally)
 
-[![The Meridian showcase: flight prices change every day, why are corner-shop prices stuck?](docs/assets/showcase-hero.png)](https://meridian-pep.vercel.app/showcase)
-
-> [!NOTE]
-> Meridian is a student project and is not affiliated with Google's open-source marketing-mix library of the same name.
+[![The Marginal showcase: flight prices change every day, why are corner-shop prices stuck?](docs/assets/showcase-hero.png)](https://marginal-pricing.vercel.app/showcase)
 
 ## The problem
 
 A corner shop owner who raises the price of bread wants to know one thing: will they sell less, and by how much?
-Big retailers answer that with pricing teams and controlled experiments. Small shops guess. Meridian reads the
+Big retailers answer that with pricing teams and controlled experiments. Small shops guess. Marginal reads the
 sales a shop already has and turns them into a measured answer, with an honest range around it.
 
 ## What it does
@@ -43,7 +40,7 @@ sales a shop already has and turns them into a measured answer, with an honest r
 <details>
 <summary>The math, in one formula</summary>
 
-For each product, Meridian fits
+For each product, Marginal fits
 
 $$\ln(\text{units}_t) = a + \varepsilon \cdot \ln(\text{price}_t) + \text{noise}_t$$
 

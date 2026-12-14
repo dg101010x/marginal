@@ -6,7 +6,7 @@ import { safetyLine, type MarginBounds, type Money, type Recommendation } from '
 export const APPROVE_LABEL = 'Approve (coming next)'
 export const APPROVE_NOTE = 'Nothing is changed in Square. Approving prices comes in the next step.'
 
-export const CONFIRM_TEXT = 'Meridian will change this price in your Square catalog. You can change it back in Square at any time.'
+export const CONFIRM_TEXT = 'Marginal will change this price in your Square catalog. You can change it back in Square at any time.'
 
 export type ApproveResult = { ok: true; already: boolean } | { ok: false; message: string }
 /** Sends the owner's approval of one idea to the server. Absent while write-back is switched off. */

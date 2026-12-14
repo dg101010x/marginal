@@ -107,7 +107,7 @@ export function ShopResults({ view, note, approve }: { view: ViewPayload | null;
           <section className="rounded-2xl border border-stone-200 bg-white p-6 text-center">
             <h2 className="font-serif text-2xl">{EMPTY_STATE}</h2>
             <p className="mt-2 text-sm text-stone-600">
-              Press Sync now. Once Meridian has read your sales, your price ideas appear here.
+              Press Sync now. Once Marginal has read your sales, your price ideas appear here.
             </p>
           </section>
         )

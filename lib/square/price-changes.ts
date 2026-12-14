@@ -35,14 +35,14 @@ export type ApproveRefusal =
 
 /** Plain words for each refusal. Every one leaves Square unchanged. */
 export const REFUSAL_TEXT: Record<ApproveRefusal, string> = {
-  confirm_needed: 'Confirm that Meridian may change prices in Square.',
+  confirm_needed: 'Confirm that Marginal may change prices in Square.',
   not_active: 'This connection needs attention before prices can change. Reconnect it and try again.',
   no_result: 'Sync your sales first so there is an idea to approve.',
   result_too_old: 'These ideas are more than a week old. Sync now for fresh ones, then approve.',
   idea_not_found: 'This idea is out of date. Refresh the page to see the latest ideas.',
   not_a_price_change: 'This idea does not change the price, so there is nothing to send to Square.',
-  below_floor: 'This price would sit below your price floor, so Meridian will not set it.',
-  step_too_large: 'This change is bigger than Meridian will make in one step. Change it in Square if you are sure.',
+  below_floor: 'This price would sit below your price floor, so Marginal will not set it.',
+  step_too_large: 'This change is bigger than Marginal will make in one step. Change it in Square if you are sure.',
   not_in_catalog: 'We could not match this product to an item in your Square catalog. Sync again, or change it in Square.',
   in_progress: 'This change is already being sent to Square. Refresh in a moment.',
   item_not_found: 'This item is no longer in your Square catalog.',
@@ -68,7 +68,7 @@ function findIdea(payload: Record<string, unknown>, recId: string): Recommendati
 
 /**
  * Applies the approved idea `recId` from the connection's latest result. The caller has already checked that the
- * signed-in user owns the connection. `confirm` is the owner's yes to Meridian changing prices in Square; it is
+ * signed-in user owns the connection. `confirm` is the owner's yes to Marginal changing prices in Square; it is
  * needed once per connection and recorded in sq_connections.writeback_confirmed_at.
  */
 export async function approvePriceChange(

@@ -18,7 +18,7 @@ export function BrandLink() {
   return (
     <Link href="/" className={`flex min-h-11 items-center gap-2.5 rounded-lg ${focusRing}`}>
       <BrandMark />
-      <span className="font-semibold tracking-tight text-stone-900">Meridian</span>
+      <span className="font-semibold tracking-tight text-stone-900">Marginal</span>
     </Link>
   )
 }

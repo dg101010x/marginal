@@ -174,7 +174,7 @@ function MeasuredNumbers({
       {demo && (
         <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-4 text-sm text-stone-700">
           <p className="max-w-2xl">
-            These are made-up sales for a corner shop, so you can see how Meridian reads a file. Nothing here is from your
+            These are made-up sales for a corner shop, so you can see how Marginal reads a file. Nothing here is from your
             business and nothing is saved.
           </p>
           <button
@@ -259,7 +259,7 @@ function EngineSummary({ engine }: { engine: EngineResult }) {
   const cautious = [combined, benchmark].find((p) => p && !p.guardrails.used_for_price_recommendation)
   return (
     <div className="mb-4 max-w-3xl rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm leading-relaxed text-stone-700">
-      <p className="text-xs font-medium uppercase tracking-wider text-stone-500">Checked by the Meridian engine</p>
+      <p className="text-xs font-medium uppercase tracking-wider text-stone-500">Checked by the Marginal engine</p>
       {evidence.rating && (
         <div className="mt-2">
           {evidence.measured ? (

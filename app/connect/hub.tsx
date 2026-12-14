@@ -152,7 +152,7 @@ export default function Hub() {
             <div>
               <h1 className="font-serif text-3xl sm:text-4xl">Connect your shop</h1>
               <p className="mt-3 text-stone-700">
-                Link your Square account so Meridian can look at what you sell and suggest better prices. You choose
+                Link your Square account so Marginal can look at what you sell and suggest better prices. You choose
                 what to share on the Square page, and you can disconnect at any time.
               </p>
             </div>

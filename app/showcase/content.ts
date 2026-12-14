@@ -14,7 +14,7 @@ import { TRIAL_STEP_PCT } from '@/lib/verdict'
 // Types
 // ---------------------------------------------------------------------------------------------
 
-/** Where a method actually runs. `background` means a general idea in the field, not claimed for Meridian. */
+/** Where a method actually runs. `background` means a general idea in the field, not claimed for Marginal. */
 export type Scope = 'here' | 'engine' | 'background'
 
 export type HeroTerm = { term: string; plain: string }

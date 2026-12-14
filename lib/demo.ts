@@ -1,4 +1,4 @@
-// A made-up corner shop, so anyone can see what Meridian shows before uploading a file. Nothing here
+// A made-up corner shop, so anyone can see what Marginal shows before uploading a file. Nothing here
 // is stored or sent anywhere. The dates are fixed (not relative to today) so the sample is identical
 // on every visit, and each product is built to show a different outcome.
 

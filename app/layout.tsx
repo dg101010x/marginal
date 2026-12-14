@@ -21,7 +21,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Meridian",
+  title: "Marginal",
   description:
     "Describe your business for written guidance. Upload sales and stock files for measured price elasticity, forecasts and stock warnings.",
   // Private for now: keep it out of search results.

@@ -90,10 +90,10 @@ export default function WaitlistPage() {
                 Waitlist
               </p>
               <h1 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
-                {state.saved ? "You're on the list." : 'Meridian is invite-only for now.'}
+                {state.saved ? "You're on the list." : 'Marginal is invite-only for now.'}
               </h1>
               <p className="mt-5 leading-relaxed text-stone-700">
-                Meridian is ready. For now we are keeping it exclusive and letting people in a few at a time, so we
+                Marginal is ready. For now we are keeping it exclusive and letting people in a few at a time, so we
                 have put you on a waitlist.
               </p>
               {state.saved && state.email && (
@@ -109,7 +109,7 @@ export default function WaitlistPage() {
               <p className="mt-6 text-stone-700">
                 For any further details, ask{' '}
                 <a
-                  href={`mailto:${CONTACT_EMAIL}?subject=Meridian%20waitlist`}
+                  href={`mailto:${CONTACT_EMAIL}?subject=Marginal%20waitlist`}
                   className={`rounded font-semibold text-stone-900 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-900 ${focusRing}`}
                 >
                   {CONTACT_EMAIL}
