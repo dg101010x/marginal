@@ -83,7 +83,7 @@ and never swaps one for the other.
 ## Tech stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Supabase (Postgres, Auth, row-level security) ·
-Python on Vercel Functions · Vitest · Hugging Face inference for wording only.
+Python on Vercel Functions · Vitest · Hugging Face Inference · Square Developer Console · Stripe Console · Clover Developer Dashboard
 
 ## Project layout
 
