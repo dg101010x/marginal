@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { BackToTop, Nav } from './_landing/chrome'
 import { Icon } from './_ui/icons'
 import { Reveal } from './_landing/reveal'
+import { AuthCodeForward } from './_landing/auth-code-forward'
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500'
@@ -207,6 +208,7 @@ function BrowserDashboard() {
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col overflow-x-hidden bg-[#FAFAF9] text-stone-900">
+      <AuthCodeForward />
       <Nav />
 
       <main>
