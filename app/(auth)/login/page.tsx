@@ -1,8 +1,9 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { BrandLink, GoogleIcon, focusRing } from '@/app/_ui/brand'
+import { buttonWidth, googleClientId, loadGoogleId, makeNonce } from '@/lib/google-id'
 import { supabase } from '@/lib/supabase'
 
 type Mode = 'signin' | 'signup'
@@ -28,11 +29,67 @@ export default function LoginPage() {
   const [busy, setBusy] = useState<'email' | 'google' | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  // Google's own button (GIS) keeps the account chooser on our domain. 'off' falls back to the redirect flow.
+  const [gis, setGis] = useState<'loading' | 'ready' | 'off'>(googleClientId() ? 'loading' : 'off')
+  const gisSlot = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) router.replace('/dashboard')
     })
+  }, [router])
+
+  useEffect(() => {
+    const clientId = googleClientId()
+    if (!clientId) return
+    let cancelled = false
+    ;(async () => {
+      try {
+        const [google, nonce] = await Promise.all([loadGoogleId(), makeNonce()])
+        const slot = gisSlot.current
+        if (cancelled || !slot) return
+        google.initialize({
+          client_id: clientId,
+          nonce: nonce.hashed,
+          ux_mode: 'popup',
+          context: 'signin',
+          itp_support: true,
+          use_fedcm_for_prompt: true,
+          callback: async ({ credential }) => {
+            if (!credential) return
+            setBusy('google')
+            setError(null)
+            setNotice(null)
+            const { error: idError } = await supabase.auth.signInWithIdToken({
+              provider: 'google',
+              token: credential,
+              nonce: nonce.raw,
+            })
+            if (idError) {
+              setError(friendlyAuthError(idError.message))
+              setBusy(null)
+              return
+            }
+            router.replace('/dashboard')
+          },
+        })
+        google.renderButton(slot, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          text: 'continue_with',
+          logo_alignment: 'center',
+          width: buttonWidth(slot.parentElement?.clientWidth ?? 360),
+        })
+        setGis('ready')
+      } catch {
+        if (!cancelled) setGis('off')
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
   }, [router])
 
   function switchMode(next: Mode) {
@@ -107,11 +164,20 @@ export default function LoginPage() {
               : 'Welcome back. Your guidance and data are where you left them.'}
           </p>
 
+          <div
+            ref={gisSlot}
+            aria-busy={busy === 'google'}
+            className={`mt-8 min-h-12 w-full justify-center ${
+              gis === 'ready' ? 'flex' : gis === 'loading' ? 'invisible absolute flex' : 'hidden'
+            } ${
+              busy !== null ? 'pointer-events-none opacity-60' : ''
+            }`}
+          />
           <button
             type="button"
             onClick={handleGoogle}
-            disabled={busy !== null}
-            className={`mt-8 flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-stone-300 bg-white px-6 font-semibold text-stone-800 transition hover:border-stone-500 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60 ${focusRing}`}
+            disabled={busy !== null || gis === 'loading'}
+            className={`mt-8 ${gis === 'ready' ? 'hidden' : 'flex'} min-h-12 w-full items-center justify-center gap-3 rounded-full border border-stone-300 bg-white px-6 font-semibold text-stone-800 transition hover:border-stone-500 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60 ${focusRing}`}
           >
             <GoogleIcon />
             {busy === 'google' ? 'Opening Google' : 'Continue with Google'}
